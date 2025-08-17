@@ -1,7 +1,7 @@
 import { Logger } from './logger';
 import { Update, Env, Message, CallbackQuery, TelegramMessage } from './types';
 import { telegramApi } from './telegramApi';
-import { handelMessage } from './handelMessage';
+import { handleMessage } from './handelMessage';
 
 
 export async function handelBot(request: Request, env: Env): Promise<Response> {
@@ -19,8 +19,8 @@ export async function handelBot(request: Request, env: Env): Promise<Response> {
 			User send message handel
 			 */
 			const telApi=new telegramApi(env);
-			const handleMess=new handelMessage(telApi);
-			await handleMess.handel_message(update.message);
+			const handleMess=new handleMessage(env,telApi);
+			await handleMess.handle_message(update.message);
 
 		}else if(callbackQuery){
 			/*
